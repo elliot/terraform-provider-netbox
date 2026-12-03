@@ -10,13 +10,33 @@
 [![Go version](https://img.shields.io/github/go-mod/go-version/elliot/terraform-provider-netbox)](go.mod)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
 
+> [!IMPORTANT]
+> **This project is being discontinued.** NetBox Labs, the company behind NetBox, has released an official
+> Terraform provider: [`netboxlabs/netbox`](https://registry.terraform.io/providers/netboxlabs/netbox/latest)
+> ([GitHub](https://github.com/netboxlabs/terraform-provider-netbox),
+> [announcement](https://netboxlabs.com/blog/netbox-terraform-provider-public-preview/)). Now that a
+> vendor-maintained provider exists, this one will not get new features. If you are starting out, use the
+> official provider.
+>
+> Keep in mind that the official provider is a **public preview** (v0.1.x as of 3 December 2026). NetBox Labs
+> plans general availability for January 2027 and asks for feedback through its
+> [issue tracker](https://github.com/netboxlabs/terraform-provider-netbox/issues). It supports NetBox 4.6 and
+> 4.7 with Terraform or OpenTofu 1.12 or later.
+>
+> **Migrating.** The official provider ships `netbox-migrate`, which moves configuration and state from the
+> community `e-breuninger/netbox` provider (5.x and 6.0) without recreating objects; see their
+> [migration guide](https://github.com/netboxlabs/terraform-provider-netbox/blob/develop/docs/guides/migrating-from-e-breuninger.md).
+> It does not support `elliot/netbox`, so moving off this provider means rewriting the configuration for the
+> official provider's schema and importing the existing objects. Configurations pinned to a 1.x release of this
+> provider keep working as they do today.
+
 `terraform-provider-netbox` manages objects in a [NetBox](https://netboxlabs.com/oss/netbox/) **4.x**
 instance through its REST API. It is built on the Terraform Plugin Framework (protocol 6) and is
 **generated from the NetBox OpenAPI document**: every CRUD collection of the API is available as a
 resource, a single-object data source and a list data source (see [docs/RESOURCES.md](docs/RESOURCES.md)
 for the current list).
 
-> **Status: stable (1.x).** Releases follow semantic versioning: breaking changes only in a new major version, after a deprecation period; see the [versioning policy](docs/VERSIONING.md) and the [changelog](CHANGELOG.md).
+> **Status: 1.x, being discontinued (see the notice above).** Releases follow semantic versioning: breaking changes only in a new major version, after a deprecation period; see the [versioning policy](docs/VERSIONING.md) and the [changelog](CHANGELOG.md).
 
 ### Supported NetBox versions
 
