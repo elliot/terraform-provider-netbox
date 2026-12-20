@@ -10,17 +10,28 @@
 [![Go version](https://img.shields.io/github/go-mod/go-version/elliot/terraform-provider-netbox)](go.mod)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-brightgreen.svg)](LICENSE)
 
+> [!IMPORTANT]
+> **I'm moving `elliot/netbox` into maintenance mode.**
+>
+> I built this provider so you could use new NetBox features in Terraform before other providers
+> supported them. NetBox Labs has now released a [public preview](https://netboxlabs.com/blog/netbox-terraform-provider-public-preview/)
+> of its official provider, [`netboxlabs/netbox`](https://registry.terraform.io/providers/netboxlabs/netbox/latest/docs).
+>
+> I'll continue to fix bugs and address security issues until NetBox Labs ships its first stable
+> release. **At that point, I'll deprecate `elliot/netbox`.** You don't need to migrate during the preview.
+
 `terraform-provider-netbox` manages objects in a [NetBox](https://netboxlabs.com/oss/netbox/) **4.x**
 instance through its REST API. It is built on the Terraform Plugin Framework (protocol 6) and is
 **generated from the NetBox OpenAPI document**: every CRUD collection of the API is available as a
 resource, a single-object data source and a list data source (see [docs/RESOURCES.md](docs/RESOURCES.md)
 for the current list).
 
-> **Status: stable (1.x).** Releases follow semantic versioning: breaking changes only in a new major version, after a deprecation period; see the [versioning policy](docs/VERSIONING.md) and the [changelog](CHANGELOG.md).
+The 1.x series remains stable. Breaking changes require a deprecation period and a new major
+version. See the [versioning policy](docs/VERSIONING.md) and [changelog](CHANGELOG.md).
 
 ### Supported NetBox versions
 
-The provider tracks the NetBox 4.x release line. Each provider release is generated from, and tested
+This provider targets NetBox 4.x. Each provider release is generated from, and tested
 against, one pinned NetBox OpenAPI document; the pinned version lives in [`spec/VERSION`](spec/VERSION)
 and moving to a new NetBox release is mostly a matter of pinning the new spec and regenerating (see
 [Bumping the NetBox version](docs/DEVELOPMENT.md#bumping-the-netbox-version)); how NetBox releases map to
@@ -69,7 +80,7 @@ Many thanks to its maintainers and contributors for years of work that made NetB
 Terraform.
 
 That provider is hand-written on top of [fbreckle/go-netbox](https://github.com/fbreckle/go-netbox),
-and we kept running into newer NetBox features that the client did not (yet) support, which meant
+and I kept running into newer NetBox features that the client didn't yet support, which meant
 waiting on or patching two projects before a resource could be added. This provider takes a different
 approach: both the API client and the Terraform resources are **generated directly from the NetBox
 OpenAPI document**, so new NetBox releases can be picked up by regenerating rather than by hand-porting
