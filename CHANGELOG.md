@@ -6,6 +6,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-24
+
+### Added
+
+- Support NetBox 4.7.7 ([#85](https://github.com/elliot/terraform-provider-netbox/pull/85))
+- Support NetBox 4.7.8 ([#88](https://github.com/elliot/terraform-provider-netbox/pull/88))
+
+### Changed
+
+- `deps`: Update go dependencies ([#86](https://github.com/elliot/terraform-provider-netbox/pull/86))
+
 ## [1.2.0] - 2026-11-28
 
 ### Added
@@ -285,7 +296,8 @@ with `source = "elliot/netbox"`; the network mirror and `scripts/install.sh` rem
 
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
-[Unreleased]: https://github.com/elliot/terraform-provider-netbox/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/elliot/terraform-provider-netbox/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/elliot/terraform-provider-netbox/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/elliot/terraform-provider-netbox/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/elliot/terraform-provider-netbox/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/elliot/terraform-provider-netbox/compare/v0.6.0...v1.0.0
